@@ -112,7 +112,6 @@ const uint16_t COM_TX_AF[COMn] = {DISCOVERY_COM1_TX_AF};
 
 const uint16_t COM_RX_AF[COMn] = {DISCOVERY_COM1_RX_AF};
 
-static I2C_HandleTypeDef hI2cAudioHandler = {0};
 static I2C_HandleTypeDef hI2cTsHandler = {0};
 
 /**
@@ -143,12 +142,8 @@ void            LCD_IO_WriteMultipleData(uint16_t *pData, uint32_t Size);
 uint16_t        LCD_IO_ReadData(void);
 void            LCD_IO_Delay(uint32_t Delay);
 
-/* AUDIO IO functions */
-void            AUDIO_IO_Init(void);
-void            AUDIO_IO_DeInit(void);
-void            AUDIO_IO_Write(uint8_t Addr, uint16_t Reg, uint16_t Value);
-uint16_t        AUDIO_IO_Read(uint8_t Addr, uint16_t Reg);
-void            AUDIO_IO_Delay(uint32_t Delay);
+/* AUDIO IO functions are implemented in stm32f723e_discovery_audio_io.cpp
+   using the Arduino Wire library instead of this file's raw HAL I2C helpers */
 
 /* TouchScreen (TS) IO functions */
 void            TS_IO_Init(void);
@@ -424,45 +419,7 @@ static void I2Cx_MspInit(I2C_HandleTypeDef *i2c_handler)
 {
   GPIO_InitTypeDef  gpio_init_structure;
 
-  if (i2c_handler == (I2C_HandleTypeDef*)(&hI2cAudioHandler))
-  {
-  /*** Configure the GPIOs ***/
-  /* Enable GPIO clock */
-  DISCOVERY_AUDIO_I2Cx_SCL_GPIO_CLK_ENABLE();
-  DISCOVERY_AUDIO_I2Cx_SDA_GPIO_CLK_ENABLE();
-  /* Configure I2C Tx as alternate function */
-  gpio_init_structure.Pin = DISCOVERY_AUDIO_I2Cx_SCL_PIN;
-  gpio_init_structure.Mode = GPIO_MODE_AF_OD;
-  gpio_init_structure.Pull = GPIO_NOPULL;
-  gpio_init_structure.Speed = GPIO_SPEED_FAST;
-  gpio_init_structure.Alternate = DISCOVERY_AUDIO_I2Cx_SCL_AF;
-  HAL_GPIO_Init(DISCOVERY_AUDIO_I2Cx_SCL_GPIO_PORT, &gpio_init_structure);
-
-  /* Configure I2C Rx as alternate function */
-  gpio_init_structure.Pin = DISCOVERY_AUDIO_I2Cx_SDA_PIN;
-  gpio_init_structure.Alternate = DISCOVERY_AUDIO_I2Cx_SDA_AF;
-  HAL_GPIO_Init(DISCOVERY_AUDIO_I2Cx_SDA_GPIO_PORT, &gpio_init_structure);
-
-  /*** Configure the I2C peripheral ***/
-  /* Enable I2C clock */
-  DISCOVERY_AUDIO_I2Cx_CLK_ENABLE();
-
-  /* Force the I2C peripheral clock reset */
-  DISCOVERY_AUDIO_I2Cx_FORCE_RESET();
-
-  /* Release the I2C peripheral clock reset */
-  DISCOVERY_AUDIO_I2Cx_RELEASE_RESET();
-
-  /* Enable and set I2C1 Interrupt to a lower priority */
-  HAL_NVIC_SetPriority(DISCOVERY_AUDIO_I2Cx_EV_IRQn, 0x0F, 0);
-  HAL_NVIC_EnableIRQ(DISCOVERY_AUDIO_I2Cx_EV_IRQn);
-
-  /* Enable and set I2C1 Interrupt to a lower priority */
-  HAL_NVIC_SetPriority(DISCOVERY_AUDIO_I2Cx_ER_IRQn, 0x0F, 0);
-  HAL_NVIC_EnableIRQ(DISCOVERY_AUDIO_I2Cx_ER_IRQn);    
-    
-  }
-  else if (i2c_handler == (I2C_HandleTypeDef*)(&hI2cTsHandler))
+  if (i2c_handler == (I2C_HandleTypeDef*)(&hI2cTsHandler))
   {
   /*** Configure the GPIOs ***/
   /* Enable GPIO clock */
@@ -547,12 +504,7 @@ static void I2Cx_Init(I2C_HandleTypeDef *i2c_handler)
 {
   if(HAL_I2C_GetState(i2c_handler) == HAL_I2C_STATE_RESET)
   {
-    if (i2c_handler == (I2C_HandleTypeDef*)(&hI2cAudioHandler))
-    {
-      /* Audio and LCD I2C configuration */
-      i2c_handler->Instance = DISCOVERY_AUDIO_I2Cx;
-    }
-    else if (i2c_handler == (I2C_HandleTypeDef*)(&hI2cTsHandler))
+    if (i2c_handler == (I2C_HandleTypeDef*)(&hI2cTsHandler))
     {
       /* TouchScreen I2C configuration */
       i2c_handler->Instance = TS_I2Cx;
@@ -860,72 +812,6 @@ uint16_t LCD_IO_ReadData(void)
   * @retval None
   */
 void LCD_IO_Delay(uint32_t Delay)
-{
-  HAL_Delay(Delay);
-}
-
-/********************************* LINK AUDIO *********************************/
-
-/**
-  * @brief  Initializes Audio low level.
-  */
-void AUDIO_IO_Init(void)
-{
-  I2Cx_Init(&hI2cAudioHandler);
-}
-
-/**
-  * @brief  DeInitializes Audio low level.
-  */
-void AUDIO_IO_DeInit(void)
-{
-
-}
-
-/**
-  * @brief  Writes a single data.
-  * @param  Addr: I2C address
-  * @param  Reg: Reg address 
-  * @param  Value: Data to be written
-  * @retval None
-  */
-void AUDIO_IO_Write(uint8_t Addr, uint16_t Reg, uint16_t Value)
-{
-  uint16_t tmp = Value;
-  
-  Value = ((uint16_t)(tmp >> 8) & 0x00FF);
-  
-  Value |= ((uint16_t)(tmp << 8)& 0xFF00);
-  
-  I2Cx_WriteMultiple(&hI2cAudioHandler, Addr, Reg, I2C_MEMADD_SIZE_16BIT,(uint8_t*)&Value, 2);
-}
-
-/**
-  * @brief  Reads a single data.
-  * @param  Addr: I2C address
-  * @param  Reg: Reg address 
-  * @retval Data to be read
-  */
-uint16_t AUDIO_IO_Read(uint8_t Addr, uint16_t Reg)
-{
-  uint16_t read_value = 0, tmp = 0;
-  
-  I2Cx_ReadMultiple(&hI2cAudioHandler, Addr, Reg, I2C_MEMADD_SIZE_16BIT, (uint8_t*)&read_value, 2);
-  
-  tmp = ((uint16_t)(read_value >> 8) & 0x00FF);
-  
-  tmp |= ((uint16_t)(read_value << 8)& 0xFF00);
-  
-  read_value = tmp;
-  
-  return read_value;
-}
-
-/**
-  * @brief  AUDIO Codec delay
-  * @param  Delay: Delay in ms
-  */
-void AUDIO_IO_Delay(uint32_t Delay)
 {
   HAL_Delay(Delay);
 }
