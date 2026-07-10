@@ -18,4 +18,6 @@
 #include "PSRAM.h"
 #include "PSRAMAllocator.h"
 
+#if defined(ARDUINO)
 using namespace stm32f723;
+#endif
