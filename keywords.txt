@@ -1,0 +1,116 @@
+#######################################
+# Syntax Coloring Map for STM32F723E-Discovery
+#######################################
+
+#######################################
+# Classes (KEYWORD1)
+#######################################
+
+LCD	KEYWORD1
+TouchScreen	KEYWORD1
+Audio	KEYWORD1
+QSPIFlash	KEYWORD1
+PSRAM	KEYWORD1
+LcdOrientation	KEYWORD1
+LcdAlign	KEYWORD1
+TouchPoint	KEYWORD1
+TouchState	KEYWORD1
+AudioOutputDevice	KEYWORD1
+AudioInputDevice	KEYWORD1
+CodecPowerDown	KEYWORD1
+QSPIFlashInfo	KEYWORD1
+PsramAllocator	KEYWORD1
+
+#######################################
+# Methods and Functions (KEYWORD2)
+#######################################
+
+begin	KEYWORD2
+end	KEYWORD2
+
+width	KEYWORD2
+height	KEYWORD2
+displayOn	KEYWORD2
+displayOff	KEYWORD2
+setTextColor	KEYWORD2
+setBackColor	KEYWORD2
+textColor	KEYWORD2
+backColor	KEYWORD2
+setFont	KEYWORD2
+font	KEYWORD2
+clear	KEYWORD2
+clearLine	KEYWORD2
+printLine	KEYWORD2
+print	KEYWORD2
+drawChar	KEYWORD2
+readPixel	KEYWORD2
+drawPixel	KEYWORD2
+drawHLine	KEYWORD2
+drawVLine	KEYWORD2
+drawLine	KEYWORD2
+drawRect	KEYWORD2
+fillRect	KEYWORD2
+drawCircle	KEYWORD2
+fillCircle	KEYWORD2
+drawEllipse	KEYWORD2
+fillEllipse	KEYWORD2
+drawPolygon	KEYWORD2
+fillPolygon	KEYWORD2
+drawBitmap	KEYWORD2
+drawRGBImage	KEYWORD2
+
+enableInterrupt	KEYWORD2
+read	KEYWORD2
+touched	KEYWORD2
+primary	KEYWORD2
+
+isRunning	KEYWORD2
+isOutputEnabled	KEYWORD2
+isInputEnabled	KEYWORD2
+channels	KEYWORD2
+pause	KEYWORD2
+resume	KEYWORD2
+stop	KEYWORD2
+setVolume	KEYWORD2
+setMute	KEYWORD2
+availableForWrite	KEYWORD2
+available	KEYWORD2
+peek	KEYWORD2
+readBytes	KEYWORD2
+flush	KEYWORD2
+
+eraseBlock	KEYWORD2
+eraseChip	KEYWORD2
+waitUntilReady	KEYWORD2
+getInfo	KEYWORD2
+enableMemoryMappedMode	KEYWORD2
+disableMemoryMappedMode	KEYWORD2
+isMemoryMapped	KEYWORD2
+mappedAddress	KEYWORD2
+
+write	KEYWORD2
+readDMA	KEYWORD2
+writeDMA	KEYWORD2
+
+ps_malloc	KEYWORD2
+ps_calloc	KEYWORD2
+ps_realloc	KEYWORD2
+ps_free	KEYWORD2
+is_psram	KEYWORD2
+allocate	KEYWORD2
+deallocate	KEYWORD2
+
+#######################################
+# Constants (LITERAL1)
+#######################################
+
+LCD_COLOR_BLUE	LITERAL1
+LCD_COLOR_GREEN	LITERAL1
+LCD_COLOR_RED	LITERAL1
+LCD_COLOR_CYAN	LITERAL1
+LCD_COLOR_MAGENTA	LITERAL1
+LCD_COLOR_YELLOW	LITERAL1
+LCD_COLOR_WHITE	LITERAL1
+LCD_COLOR_BLACK	LITERAL1
+LCD_COLOR_GRAY	LITERAL1
+LCD_COLOR_ORANGE	LITERAL1
