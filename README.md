@@ -1,5 +1,9 @@
 # STM32F723E-Discovery Arduino Library
 
+[![Arduino Library](https://img.shields.io/badge/Arduino-Library-blue.svg)](https://www.arduino.cc/reference/en/libraries/)
+[![License: BSD-3-Clause](https://img.shields.io/badge/License-BSD--3--Clause-green.svg)](LICENSE)
+
+
 High-level, Arduino-style C++ API for the [STM32F723E-Discovery](https://www.st.com/en/evaluation-tools/32f723ediscovery.html)
 board, built on top of the official STMicroelectronics STM32Cube BSP drivers.
 
@@ -315,11 +319,14 @@ src/
   Utilities/Fonts/               <- STM32Cube bitmap fonts used by the LCD driver
 ```
 
-The C driver layer is unmodified STMicroelectronics code (BSD-3-Clause, see
-`LICENSE`), pinned to the driver versions the original 32F723EDISCOVERY BSP
-was written against (the `bspv1`/`bspv2` branches of the individual component
-repos, which use the classic `TS_DrvTypeDef`/`LCD_DrvTypeDef`/`AUDIO_DrvTypeDef`
-interface rather than the newer common-interface refactor).
+Everything is BSD-3-Clause, from two copyright holders (see `LICENSE` for
+the exact split): `Drivers/`/`Utilities/` are unmodified STMicroelectronics
+code (© STMicroelectronics), pinned to the driver versions the original
+32F723EDISCOVERY BSP was written against (the `bspv1`/`bspv2` branches of
+the individual component repos, which use the classic `TS_DrvTypeDef`/
+`LCD_DrvTypeDef`/`AUDIO_DrvTypeDef` interface rather than the newer
+common-interface refactor); everything directly under `src/` — the Arduino
+C++ API — is original work (© Phil Schatzmann).
 
 ## Examples
 
